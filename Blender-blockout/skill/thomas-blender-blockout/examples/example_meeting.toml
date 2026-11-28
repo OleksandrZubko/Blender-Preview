@@ -1,0 +1,73 @@
+# Example: one 10 s shot with one camera move in three parts, two pills and a box prop.
+name = "example_meeting"
+brief = "A woman walks up a quiet side street at dusk to a man waiting beside a suitcase. One continuous 10 second shot: the camera follows her, swings round to her side as she stops, and eases in on the two of them."
+fps = 24
+aspect = "16:9"
+sensor = "full_frame"
+fstop = 2.8
+look = "Soft dusk light, warm practicals in the shop windows, natural motion blur, fine film grain."
+
+[place]
+kit = "street"
+seed = 4
+lamps = false
+describe = "a quiet city side street at dusk, wet pavement, closed shopfronts"
+
+[[cast]]
+id = "anna"
+color = "red"
+role = "a woman in her thirties in a dark red wool coat"
+path = [
+  {t = 0.0, at = [4.8, -4.0]},
+  {t = 6.2, at = [4.8, 4.3], face = "ben"},
+  {t = 10.0, at = [4.8, 4.3], face = "ben"},
+]
+
+[[cast]]
+id = "ben"
+color = "blue"
+role = "a man in his forties in a grey overcoat"
+at = [4.8, 5.8]
+face = "anna"
+
+[[cast]]
+id = "suitcase"
+kind = "box"
+color = "orange"
+size = [0.45, 0.28, 0.65]
+role = "a worn orange hard shell suitcase standing on the pavement"
+at = [5.65, 5.2]
+face = 0
+
+[[shots]]
+name = "meeting"
+start = 0.0
+end = 10.0
+lens = 35
+subject = "anna"
+keep = ["anna", "ben"]
+action = "Anna walks up the pavement toward Ben, who waits beside the suitcase. The camera follows close behind her, then swings around to her side as she stops in front of him, and eases in as they look at each other."
+dialogue = [
+  {t = 7.4, who = "anna", line = "You kept it."},
+  {t = 8.8, who = "ben", line = "I said I would."},
+]
+
+[[shots.camera]]
+move = "follow"
+t = [0.0, 4.4]
+size = "full"
+angle = 200
+screen = [0.25, 0.0]
+
+[[shots.camera]]
+move = "orbit"
+t = [4.4, 8.0]
+degrees = 70
+to = {screen = [0.36, 0.0]}
+
+[[shots.camera]]
+move = "push_in"
+t = [8.0, 10.0]
+distance = 0.9
+to = {screen = [0.46, 0.0]}
+ease = "out"

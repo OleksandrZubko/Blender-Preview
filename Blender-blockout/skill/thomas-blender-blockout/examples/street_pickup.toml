@@ -1,0 +1,68 @@
+# Vehicle example: a car drives up a street and stops beside someone waiting. One 10 s shot, a low drone on its tail that rises as the car stops.
+name = "street_pickup"
+brief = "A car drives up a quiet street and stops beside a woman waiting at the kerb. One 10 second shot, a low drone following the car, drifting left and rising as it stops so the woman is seen over the roof."
+fps = 24
+aspect = "16:9"
+sensor = "full_frame"
+fstop = 5.6
+look = "Overcast daylight, muted colours, natural motion blur, fine film grain."
+
+[place]
+kit = "street"
+length = 140
+lamps = false
+parked = 0
+describe = "a quiet city street in daylight, closed shopfronts on both sides"
+
+# The route has no times except the beats: the driver model brakes for the stop by itself.
+[[cast]]
+id = "car"
+kind = "vehicle"
+name = "the blue hatchback"
+color = "blue"
+size = [1.8, 4.2, 1.45]
+role = "a small blue hatchback"
+pace = 0.45
+path = [
+  {t = 0.0, at = [1.75, -52.0], v = 11},      # already moving on frame 1
+  {at = [1.75, -15.0]},
+  {t = 7.6, at = [2.35, 4.0]},                # pulls in to the kerb and stops
+]
+
+[[cast]]
+id = "driver"
+color = "yellow"
+role = "a man in his fifties in a mustard jacket, driving"
+attach = {to = "car", seat = "driver", sway = 1.0, react = 1.0}
+
+[[cast]]
+id = "mira"
+color = "red"
+role = "a woman in her thirties in a red raincoat"
+path = [
+  {t = 0.0, at = [4.6, 6.4], face = 180},
+  {t = 7.4, at = [4.6, 6.4], face = 180},
+  {t = 9.0, at = [3.9, 5.2], face = "car"},   # steps to the kerb once the car has stopped
+  {t = 10.0, at = [3.9, 5.2], face = "car"},
+]
+
+[[shots]]
+name = "pickup"
+end = 10.0
+lens = 24
+subject = "car"
+keep = ["car"]
+feel = "drone"
+action = "A small blue hatchback drives up the empty street toward the camera's direction of travel, the drone low on its tail. It slows, pulls in to the kerb and stops beside a woman in a red raincoat who has been waiting on the pavement. As the car stops the drone drifts out to its left and rises above roof height, and the woman steps to the kerb beside the passenger door."
+
+[[shots.camera]]
+move = "chase"
+subject = "car"
+bank = 0.3
+bank_max = 8
+keys = [
+  {t = 0.0, back = 6.5, z = 1.5, side = 0.4},
+  {t = 5.0, back = 6.0, z = 1.5, side = 0.0},
+  {t = 7.6, back = 5.5, z = 2.0, side = -1.6},
+  {t = 10.0, back = 5.5, z = 2.7, side = -2.2},      # rises so the woman is seen over the roof
+]

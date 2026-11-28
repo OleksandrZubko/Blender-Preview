@@ -1,0 +1,117 @@
+# Demo 2, multi-shot sequence: 5 shots, 4 hard cuts, one reference clip.
+brief = """A handoff in a huge empty station hall. A courier strides down the hall with a yellow case. A woman waits half hidden by a column. He stops, sets the case on the floor and slides it to her without a word, and they walk off in opposite directions. Wide high angle, long lens profile past the columns, over her shoulder, low on the sliding case, then straight down from the ceiling."""
+name = "demo2_hall_handoff"
+fps = 24
+aspect = "2.39:1"
+sensor = "full_frame"
+look = "Anamorphic widescreen, hard low sun through tall windows, long shadows across the stone floor, haze, compressed telephoto profile shots with heavy bokeh, natural motion blur, fine film grain."
+
+[place]
+kit = "hall"
+describe = "a vast empty railway station hall in early morning, stone floor, two rows of tall columns"
+
+[[cast]]
+id = "kai"
+color = "cyan"
+role = "a courier in his twenties in a black bomber jacket"
+ref = "kai.png"
+path = [
+  {t = 0.0, at = [2.0, -12.0]},
+  {t = 9.5, at = [2.0, 1.0]},
+  {t = 11.5, at = [2.0, 1.0], face = [4.6, 3.6]},
+  {t = 15.0, at = [0.0, -2.0]},
+]
+
+[[cast]]
+id = "case"
+kind = "box"
+color = "yellow"
+size = [0.14, 0.44, 0.32]
+role = "a bright yellow hard case with a black handle"
+ref = "case.png"
+carry = [
+  {who = "kai", t = [0.0, 9.5], offset = [0.34, 0.0, 0.5]},
+  {who = "lena", t = [13.0, 15.0], offset = [0.34, 0.0, 0.5]},
+]
+path = [
+  {t = 10.1, at = [2.45, 1.35, 0.0]},
+  {t = 11.2, at = [4.15, 3.05, 0.0]},
+  {t = 12.4, at = [4.15, 3.05, 0.0]},
+]
+
+[[cast]]
+id = "lena"
+color = "magenta"
+role = "a woman in her forties in a camel trench coat"
+ref = "lena.png"
+path = [
+  {t = 0.0, at = [4.6, 3.6], face = "kai"},
+  {t = 11.4, at = [4.6, 3.6], face = [4.15, 3.05]},
+  {t = 12.4, at = [4.5, 3.5], face = [4.15, 3.05]},
+  {t = 15.0, at = [5.4, 6.4]},
+]
+
+[[shots]]
+name = "wide"
+end = 3.5
+lens = 24
+subject = "kai"
+action = "Kai walks straight down the middle of the hall toward the camera, the yellow case in his right hand, his steps the only movement in the empty space."
+[[shots.camera]]
+move = "locked_off"
+from = {size = "wide", bearing = 20, height = "high"}
+look = "kai"
+
+[[shots]]
+name = "profile"
+end = 6.5
+lens = 85
+subject = "kai"
+action = "Kai in profile, walking fast, columns wiping through the foreground between him and the camera."
+[[shots.camera]]
+move = "side_track"
+size = "medium_wide"
+
+[[shots]]
+name = "over lena"
+end = 9.0
+lens = 85
+subject = "kai"
+keep = ["kai"]
+shake = 0.5
+action = "Over Lena's shoulder as she watches Kai come toward her. She does not move. He slows."
+[[shots.camera]]
+move = "over_shoulder"
+over = "lena"
+on = "kai"
+back = 2.3
+out = 0.5
+
+[[shots]]
+name = "case"
+end = 11.5
+lens = 35
+clearance = 0.15
+subject = "case"
+keep = ["case"]
+action = "Low to the floor. Kai sets the yellow case down and pushes it. It slides across the stone and stops at Lena's feet."
+[[shots.camera]]
+move = "push_in"
+from = {size = 1.5, bearing = 170, height = 0.3}
+to_size = 0.9
+ease = "out"
+
+[[shots]]
+name = "top down"
+end = 15.0
+lens = 18
+subject = ["kai", "lena"]
+keep = ["kai", "lena"]
+action = "Straight down from the ceiling. Lena picks up the case and walks one way, Kai walks the other. The camera rises and slowly turns as the gap between them opens."
+[[shots.camera]]
+move = "top_down"
+height = 6.0
+to_height = 7.4
+north = 303
+spin = 20
+ease = "inout"

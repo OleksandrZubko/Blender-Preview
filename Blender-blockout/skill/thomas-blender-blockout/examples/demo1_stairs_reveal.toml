@@ -1,0 +1,79 @@
+# Demo 1, single designed shot.
+brief = """A woman climbs a wide stone staircase in an old courthouse. The camera stays low behind her on a 24 mm as she climbs, rises to eye level as she reaches the landing and turns back, then the room stretches behind her in a dolly zoom from 24 to 65 mm when she sees who followed her in."""
+name = "demo1_stairs_reveal"
+fps = 24
+aspect = "2.39:1"
+sensor = "full_frame"
+look = "Anamorphic widescreen, cool daylight from high windows, dust in the air, shallow depth of field in the close framing, natural motion blur, fine film grain."
+
+[place]
+kit = "stairs"
+steps = 18
+width = 4.0
+landing = 6.0
+describe = "the main staircase of an old stone courthouse, tall columns and a dark doorway on the upper landing"
+
+[[set]]
+cyl = [0.55, 0.55, 3.4]
+at = [-1.5, 9.4, 3.06]
+shade = 0.58
+[[set]]
+cyl = [0.55, 0.55, 3.4]
+at = [1.5, 9.4, 3.06]
+shade = 0.58
+[[set]]
+cyl = [0.55, 0.55, 3.4]
+at = [-3.8, 9.4, 3.06]
+shade = 0.58
+[[set]]
+cyl = [0.55, 0.55, 3.4]
+at = [3.8, 9.4, 3.06]
+shade = 0.58
+[[set]]
+box = [1.5, 0.12, 2.5]
+at = [0.0, 11.33, 3.06]
+shade = 0.26
+[[set]]
+box = [10.0, 1.2, 0.4]
+at = [0.0, 9.4, 6.46]
+shade = 0.56
+
+[[cast]]
+id = "mira"
+color = "green"
+role = "a woman in her fifties in a long charcoal coat, grey hair tied back"
+ref = "mira.png"
+path = [
+  {t = 0.0, at = [0.0, -2.4]},
+  {t = 2.0, at = [0.0, 0.0]},
+  {t = 7.6, at = [0.0, 5.4]},
+  {t = 9.0, at = [0.0, 7.2], face = 180},
+  {t = 12.5, at = [0.0, 7.2], face = 180},
+]
+
+[[shots]]
+name = "stairs reveal"
+start = 0.0
+end = 12.5
+lens = 24
+subject = "mira"
+action = "Mira climbs the staircase at a steady pace, one hand trailing near the rail. At the top she walks a few steps onto the landing, stops, and turns around to look back down the stairs. Her face changes from calm to alarm as the background stretches away behind her."
+dialogue = [{t = 11.0, who = "mira", how = "under her breath", line = "No. Not here."}]
+
+[[shots.camera]]
+move = "follow"
+t = [0.0, 7.6]
+size = "full"
+height = "low"
+
+[[shots.camera]]
+move = "crane"
+t = [7.6, 9.6]
+to_height = "eye"
+to_size = "medium_wide"
+
+[[shots.camera]]
+move = "dolly_zoom"
+t = [9.6, 12.5]
+to_lens = 65
+ease = "inout"
